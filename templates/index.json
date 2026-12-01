@@ -1442,7 +1442,7 @@
                 "subtitle_mobilesize": 24,
                 "subtitle_desktopsize": 26,
                 "title": "Image Text Slider",
-                "title_color": "#fff",
+                "title_color": "#0E0101",
                 "title_mobilesize": 44,
                 "title_desktopsize": 70,
                 "description": "<p>&nbsp;Add a short description for this slide.</p>"
