@@ -1311,7 +1311,7 @@
             "content_position": false,
             "content_vertical": "default",
             "overlay_spacing": 10,
-            "content_horizontal": "start",
+            "content_horizontal": "center",
             "navigation_logo_on": false,
             "navigation_logo_width": 350,
             "navigation_logo_spacing": 12,
