@@ -1504,6 +1504,9 @@
       "block_order": [
         "custom_slider_revised_UTCGEr"
       ],
+      "custom_css": [
+        ".page-width {padding: 0 0rem !important;}"
+      ],
       "name": "Shopify Custom Section",
       "settings": {
         "color_scheme": "scheme-2",
