@@ -1371,15 +1371,20 @@
               "type": "collection-product-list",
               "name": "Collection Product List",
               "settings": {
-                "content_type": "products",
+                "content_type": "collections",
                 "collection_source": "selected",
-                "collections": [],
+                "collections": [
+                  "8050-fietsen"
+                ],
                 "collection_limit": 12,
                 "product_source": "selected",
                 "products": [
                   "kalkhoff-image-3-excite-380-600w-dli48",
                   "qwic-elan-tour",
-                  "selle-royal-lookin-evo-athletic"
+                  "kalkhoff-image-5-excite-blx",
+                  "kalkhoff-entice-5-advance-belt-800",
+                  "gazelle-paris-c7-hmb",
+                  "rih-delta"
                 ],
                 "product_collection": "",
                 "product_collections": [],
