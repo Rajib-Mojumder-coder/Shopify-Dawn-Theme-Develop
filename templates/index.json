@@ -1377,7 +1377,7 @@
                   "8050-fietsen"
                 ],
                 "collection_limit": 12,
-                "product_source": "selected",
+                "product_source": "collection",
                 "products": [
                   "kalkhoff-image-3-excite-380-600w-dli48",
                   "qwic-elan-tour",
@@ -1386,8 +1386,10 @@
                   "gazelle-paris-c7-hmb",
                   "rih-delta"
                 ],
-                "product_collection": "",
-                "product_collections": [],
+                "product_collection": "8050-fietsen",
+                "product_collections": [
+                  "8050-fietsen"
+                ],
                 "product_limit": 12,
                 "products_per_collection": 4,
                 "show_image": true,
