@@ -1371,13 +1371,11 @@
               "type": "collection-product-list",
               "name": "Collection Product List",
               "settings": {
-                "content_type": "collections",
+                "content_type": "products",
                 "collection_source": "selected",
-                "collections": [
-                  "8050-fietsen"
-                ],
+                "collections": [],
                 "collection_limit": 12,
-                "product_source": "collection",
+                "product_source": "selected",
                 "products": [
                   "kalkhoff-image-3-excite-380-600w-dli48",
                   "qwic-elan-tour",
@@ -1386,15 +1384,13 @@
                   "gazelle-paris-c7-hmb",
                   "rih-delta"
                 ],
-                "product_collection": "8050-fietsen",
-                "product_collections": [
-                  "8050-fietsen"
-                ],
+                "product_collection": "",
+                "product_collections": [],
                 "product_limit": 12,
                 "products_per_collection": 4,
                 "show_image": true,
                 "image_link": true,
-                "show_wishlist": true,
+                "show_wishlist": false,
                 "show_vendor": false,
                 "show_title": true,
                 "show_description": false,
@@ -1411,7 +1407,7 @@
                 "quick_add_option": "normal",
                 "bulk_quantity_button_inline": false,
                 "color_option_name": "Color",
-                "show_color_swatches": true,
+                "show_color_swatches": false,
                 "color_swatch_type": "color",
                 "color_swatch_shape": "circle",
                 "color_swatch_position": "bottom-left",
