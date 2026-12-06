@@ -795,6 +795,23 @@
   "content": "Card Content"
 },
 {
+  "type": "select",
+  "id": "product_card_layout",
+  "label": "Product Card Layout",
+  "options": [
+    {
+      "value": "regular",
+      "label": "Regular"
+    },
+    {
+      "value": "featured_specs",
+      "label": "Featured Specifications"
+    }
+  ],
+  "default": "regular",
+  "visible_if": "{{ block.settings.content_type == 'products' }}"
+},
+{
   "type": "checkbox",
   "id": "show_image",
   "label": "Show Image",
