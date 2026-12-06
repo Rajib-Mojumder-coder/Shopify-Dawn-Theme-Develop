@@ -420,6 +420,36 @@
 
 }
 
+/* =========================================
+   FEATURED OVERSIZED HEADING
+========================================= */
+
+.custom-slider-{{ block.id }}.heading-style-featured
+.custom-slider__heading {
+  font-family: var(--font-nohemi);
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0;
+
+  width: 100%;
+  max-width: 100%;
+
+  overflow-wrap: normal;
+  margin-bottom: 14px;
+}
+
+/* Featured heading - Mobile */
+@media screen and (max-width: 749px) {
+  .custom-slider-{{ block.id }}.heading-style-featured
+  .custom-slider__heading {
+    font-size: 57px;
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+}
+
+
 /* Custom Slider Description */
 .custom-slider__description {
     width: 100%;
