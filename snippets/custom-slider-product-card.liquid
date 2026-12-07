@@ -346,7 +346,7 @@ endfor
 
     {% endif %}
 
-  {% endif %}
+  {% else %}
 
   {%- comment -%} ============== PRODUCT CONTENT =============== {%- endcomment -%}
 
@@ -600,7 +600,8 @@ endfor
       {% endif %}
     
   </div>
-
+  {% endif %}
+  
 </article>
 
 <style>
@@ -995,6 +996,69 @@ endfor
 .custom-slider-product-card__button--disabled {
   opacity: .55;
   cursor: not-allowed;
+}
+
+
+/* =========================================
+   FEATURED PRODUCT SPECIFICATIONS
+========================================= */
+
+.custom-slider-product-card__featured-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+
+.custom-slider-product-card__spec {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.custom-slider-product-card__spec-title {
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #111111;
+}
+
+.custom-slider-product-card__spec-subtitle {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #666666;
+}
+
+.custom-slider-product-card__spec-label {
+  margin-top: 7px;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #888888;
+}
+
+@media screen and (max-width: 749px) {
+  .custom-slider-product-card__featured-specs {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .custom-slider-product-card__spec-title {
+    font-size: 13px;
+  }
+
+  .custom-slider-product-card__spec-subtitle {
+    font-size: 11px;
+  }
+
+  .custom-slider-product-card__spec-label {
+    font-size: 9px;
+  }
 }
 
 /* =============== CONTENT ============= */
