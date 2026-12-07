@@ -809,7 +809,7 @@
     }
   ],
   "default": "regular",
-  "visible_if": "{{ block.settings.content_type == 'products' }}"
+  "visible_if": "{{ block.settings.content_type == 'products' or block.settings.content_type == 'collections' }}"
 },
 {
   "type": "checkbox",
