@@ -356,13 +356,14 @@ endfor
 
         </div>
 
-        <!-- PRODUCT BUTTON -->
-        <div class="custom-slider-product-card__specs-button">
-          {% render 'custom-global-button',
-            button_label: 'More info',
-            button_link: product.url
-          %}
-        </div>
+          <!-- PRODUCT BUTTON -->
+          <div class="custom-slider-product-card__specs-button">
+            {% render 'custom-global-button',
+              button_text: 'More info',
+              button_link: product.url,
+              transparent: false
+            %}
+          </div>
 
       </div>
 
