@@ -265,88 +265,88 @@ endfor
 
    <!-- FEATURED PRODUCT SPECIFICATIONS -->
 
-{% if block.settings.product_card_layout == 'featured_specs' %}
+  {% if block.settings.product_card_layout == 'featured_specs' %}
 
-  {% liquid
-    assign motor_title = product.metafields.custom.motor_title.value
-    assign motor_subtitle = product.metafields.custom.motor_subtitle.value
+    {% liquid
+      assign motor_title = product.metafields.custom.motor_title.value
+      assign motor_subtitle = product.metafields.custom.motor_subtitle.value
 
-    assign battery_title = product.metafields.custom.battery_title.value
-    assign battery_subtitle = product.metafields.custom.battery_subtitle.value
+      assign battery_title = product.metafields.custom.battery_title.value
+      assign battery_subtitle = product.metafields.custom.battery_subtitle.value
 
-    assign display_title = product.metafields.custom.display_title.value
-    assign display_subtitle = product.metafields.custom.display_subtitle.value
-  %}
+      assign display_title = product.metafields.custom.display_title.value
+      assign display_subtitle = product.metafields.custom.display_subtitle.value
+    %}
 
-  {% if motor_title != blank or motor_subtitle != blank or battery_title != blank or battery_subtitle != blank or display_title != blank or display_subtitle != blank %}
+    {% if motor_title != blank or motor_subtitle != blank or battery_title != blank or battery_subtitle != blank or display_title != blank or display_subtitle != blank %}
 
-    <div class="custom-slider-product-card__featured-specs">
+      <div class="custom-slider-product-card__featured-specs">
 
-      {% if motor_title != blank or motor_subtitle != blank %}
-        <div class="custom-slider-product-card__spec">
-          {% if motor_title != blank %}
-            <div class="custom-slider-product-card__spec-title">
-              {{ motor_title | escape }}
-            </div>
-          {% endif %}
+        {% if motor_title != blank or motor_subtitle != blank %}
+          <div class="custom-slider-product-card__spec">
+            {% if motor_title != blank %}
+              <div class="custom-slider-product-card__spec-title">
+                {{ motor_title | escape }}
+              </div>
+            {% endif %}
 
-          {% if motor_subtitle != blank %}
-            <div class="custom-slider-product-card__spec-subtitle">
-              {{ motor_subtitle | escape }}
-            </div>
-          {% endif %}
+            {% if motor_subtitle != blank %}
+              <div class="custom-slider-product-card__spec-subtitle">
+                {{ motor_subtitle | escape }}
+              </div>
+            {% endif %}
 
-          <span class="custom-slider-product-card__spec-label">
-            MOTOR
-          </span>
-        </div>
-      {% endif %}
+            <span class="custom-slider-product-card__spec-label">
+              MOTOR
+            </span>
+          </div>
+        {% endif %}
 
-      {% if battery_title != blank or battery_subtitle != blank %}
-        <div class="custom-slider-product-card__spec">
-          {% if battery_title != blank %}
-            <div class="custom-slider-product-card__spec-title">
-              {{ battery_title | escape }}
-            </div>
-          {% endif %}
+        {% if battery_title != blank or battery_subtitle != blank %}
+          <div class="custom-slider-product-card__spec">
+            {% if battery_title != blank %}
+              <div class="custom-slider-product-card__spec-title">
+                {{ battery_title | escape }}
+              </div>
+            {% endif %}
 
-          {% if battery_subtitle != blank %}
-            <div class="custom-slider-product-card__spec-subtitle">
-              {{ battery_subtitle | escape }}
-            </div>
-          {% endif %}
+            {% if battery_subtitle != blank %}
+              <div class="custom-slider-product-card__spec-subtitle">
+                {{ battery_subtitle | escape }}
+              </div>
+            {% endif %}
 
-          <span class="custom-slider-product-card__spec-label">
-            BATTERY
-          </span>
-        </div>
-      {% endif %}
+            <span class="custom-slider-product-card__spec-label">
+              BATTERY
+            </span>
+          </div>
+        {% endif %}
 
-      {% if display_title != blank or display_subtitle != blank %}
-        <div class="custom-slider-product-card__spec">
-          {% if display_title != blank %}
-            <div class="custom-slider-product-card__spec-title">
-              {{ display_title | escape }}
-            </div>
-          {% endif %}
+        {% if display_title != blank or display_subtitle != blank %}
+          <div class="custom-slider-product-card__spec">
+            {% if display_title != blank %}
+              <div class="custom-slider-product-card__spec-title">
+                {{ display_title | escape }}
+              </div>
+            {% endif %}
 
-          {% if display_subtitle != blank %}
-            <div class="custom-slider-product-card__spec-subtitle">
-              {{ display_subtitle | escape }}
-            </div>
-          {% endif %}
+            {% if display_subtitle != blank %}
+              <div class="custom-slider-product-card__spec-subtitle">
+                {{ display_subtitle | escape }}
+              </div>
+            {% endif %}
 
-          <span class="custom-slider-product-card__spec-label">
-            DISPLAY
-          </span>
-        </div>
-      {% endif %}
+            <span class="custom-slider-product-card__spec-label">
+              DISPLAY
+            </span>
+          </div>
+        {% endif %}
 
-    </div>
+      </div>
+
+    {% endif %}
 
   {% endif %}
-
-{% endif %}
 
   {%- comment -%} ============== PRODUCT CONTENT =============== {%- endcomment -%}
 
