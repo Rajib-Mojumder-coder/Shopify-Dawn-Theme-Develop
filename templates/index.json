@@ -1289,7 +1289,7 @@
           "name": "Custom Slider Revised",
           "settings": {
             "enable_slider": true,
-            "color_scheme": "",
+            "color_scheme": "scheme-2",
             "desktop_layout_padding": false,
             "block_padding_top": 0,
             "block_padding_right": 0,
