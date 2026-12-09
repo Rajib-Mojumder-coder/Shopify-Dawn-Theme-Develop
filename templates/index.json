@@ -1289,7 +1289,7 @@
           "name": "Custom Slider Revised",
           "settings": {
             "enable_slider": true,
-            "color_scheme": "scheme-2",
+            "color_scheme": "",
             "desktop_layout_padding": false,
             "block_padding_top": 0,
             "block_padding_right": 0,
@@ -1315,7 +1315,7 @@
             "navigation_logo_on": false,
             "navigation_logo_width": 350,
             "navigation_logo_spacing": 12,
-            "aspect_ratio": "landscape-3-2",
+            "aspect_ratio": "square",
             "aspect_width": 1,
             "aspect_height": 1,
             "image_fit": "contain",
