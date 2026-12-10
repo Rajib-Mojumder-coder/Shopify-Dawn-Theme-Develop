@@ -247,6 +247,7 @@ body, .button {
   z-index: 2;
   transition: transform 0.35s ease;
   text-align: center;
+  line-height: 100%;
 }
 
 /* Icon */
