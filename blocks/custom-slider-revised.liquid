@@ -545,6 +545,12 @@
   border-radius: var(--slider-card-radius);
 }
 
+@media screen and (max-width: 1024px) {
+   .custom-slider-centermode{{ block.id }} .custom-slider-product-card__media{
+      aspect-ratio: 1 /.5;
+    }
+}
+
 .custom-slider-{{ block.id }} .custom-slider-product-card__image,
 .custom-slider-{{ block.id }} .custom-slider-collection-card__image,
 .custom-slider-{{ block.id }} .image-text-slider__image {
