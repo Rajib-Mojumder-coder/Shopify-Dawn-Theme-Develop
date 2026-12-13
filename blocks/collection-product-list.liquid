@@ -816,6 +816,24 @@
   "visible_if": "{{ block.settings.content_type == 'products' or block.settings.content_type == 'collections' }}"
 },
 {
+  "type": "color",
+  "id": "featured_title_color",
+  "label": "Featured Title Color",
+  "default": "#FFFFFF",
+  "visible_if": "{{ block.settings.product_card_layout == 'featured_specs' and block.settings.content_type == 'products' or block.settings.product_card_layout == 'featured_specs' and block.settings.content_type == 'collections' }}"
+},
+{
+  "type": "range",
+  "id": "featured_title_font_size",
+  "label": "Featured Title Font Size",
+  "min": 20,
+  "max": 160,
+  "step": 2,
+  "unit": "px",
+  "default": 140,
+  "visible_if": "{{ block.settings.product_card_layout == 'featured_specs' and block.settings.content_type == 'products' or block.settings.product_card_layout == 'featured_specs' and block.settings.content_type == 'collections' }}"
+},
+{
   "type": "checkbox",
   "id": "show_image",
   "label": "Show Image",
