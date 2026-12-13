@@ -282,7 +282,13 @@ endfor
 
       <!-- FIRST ROW: PRODUCT TITLE -->
       {% if show_title %}
-        <span class="custom-slider-product-card__featured-title">
+        <span
+          class="custom-slider-product-card__featured-title"
+          style="
+            --featured-title-color: {{ block.settings.featured_title_color }};
+            --featured-title-font-size: {{ block.settings.featured_title_font_size }}px;
+          "
+        >
           <a href="{{ product.url }}">
             {{ product.title | escape }}
           </a>
