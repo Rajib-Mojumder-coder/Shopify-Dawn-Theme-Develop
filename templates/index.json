@@ -1517,7 +1517,7 @@
         "color_scheme": "scheme-f37b896e-74b3-4fd8-853c-b43ae546e1fe",
         "enable_desktop_body_bg": true,
         "desktop_body_background": "#06123d",
-        "enable_mobile_body_bg": false,
+        "enable_mobile_body_bg": true,
         "Mobile_body_background": "#06123d",
         "section_height_type": "auto",
         "preset_height": "medium",
