@@ -57,6 +57,7 @@
   assign aspect_width = block.settings.aspect_width
   assign aspect_height = block.settings.aspect_height
   assign image_fit = block.settings.image_fit
+  assign image_object_position = block.settings.image_object_position
   assign image_radius = block.settings.image_radius
 
   case aspect_ratio
@@ -215,8 +216,7 @@
   style="--overlay-spacing: {{ overlay_spacing }}%; --overlay-spacing-negative: {{ overlay_spacing }}%;
    --nav-gap: {{ nav_gap }}px; --nav-outside-offset: {{ nav_outside_offset }}px; --nav-size: {{ block.settings.icon_size }}px;
    --overlay_color: {{overlay_color}}; --slider-aspect-ratio: {{ aspect_ratio_value }}; --slider-image-fit: {{ image_fit }};
-  --slider-card-radius: {{ image_radius }}px; --heading-size: {{ block.settings.heading_size }}px;
-    --subheading-size: {{ block.settings.subheading_size }}px; 
+  --image_object_position: {{ image_object_position }}; --slider-card-radius: {{ image_radius }}px; --heading-size: {{ block.settings.heading_size }}px; --subheading-size: {{ block.settings.subheading_size }}px; 
     --block-padding-top: {% if desktop_layout_padding %}{{ block_padding_top }}px{% else %}0px{% endif %};
   --block-padding-right: {% if desktop_layout_padding %}{{ block_padding_right }}px{% else %}0px{% endif %};
   --block-padding-bottom: {% if desktop_layout_padding %}{{ block_padding_bottom }}px{% else %}0px{% endif %};
@@ -2238,6 +2238,26 @@ height: 36px !important;
         {
           "value": "contain",
           "label": "Contain"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_object_position",
+      "label": "Image Position",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
         }
       ]
     },
