@@ -127,68 +127,62 @@
 {% endif %}
 
 {% capture slider_navigation_markup %}
-  {% if enable_slider and show_navigation or enable_slider and show_navigation_mobile %}
+  {% if enable_slider and show_navigation %}
     <div class="slider-navigation slider-navigation-{{ block.id }} slider-navigation-desktop">
 
       <!-- PREVIOUS -->
-              <div class="swiper-button-prev slider-prev-{{ block.id }}" aria-label="Previous slide">
+      <div class="swiper-button-prev slider-prev-{{ block.id }}" aria-label="Previous slide">
+        {% case icon_type %}
+          {% when 'theme_arrow' %}
+            <svg class="nav-icon" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor">
+              <path d="M15 18L9 12L15 6"/>
+            </svg>
 
-                {% case icon_type %}
+          {% when 'image' %}
+            {% if prev_icon != blank %}
+              {{ prev_icon | image_url: width: 100 | image_tag: class: 'nav-image', loading: 'lazy' }}
+            {% endif %}
 
-                  {% when 'theme_arrow' %}
-                    <svg class="nav-icon"
-                      viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-linecap="round" stroke-linejoin="round"naria-hidden="true">
-                      <path d="M15 18L9 12L15 6"/>
-                    </svg>
+          {% when 'svg_code' %}
+            <div class="nav-svg">
+              {{ block.settings.prev_svg }}
+            </div>
+        {% endcase %}
+      </div>
 
-                  {% when 'image' %}
-                    {% if prev_icon != blank %}
-                    {{ prev_icon | image_url: width: 100 | image_tag: class: 'nav-image', loading: 'lazy' }}                
-                    {% endif %}
+      <!-- NEXT -->
+      <div class="swiper-button-next slider-next-{{ block.id }}" aria-label="Next slide">
+        {% case icon_type %}
+          {% when 'theme_arrow' %}
+            <svg class="nav-icon" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor">
+              <path d="M9 18L15 12L9 6"/>
+            </svg>
 
-                  {% when 'svg_code' %}
-                    <div class="nav-svg">
-                      {{ block.settings.prev_svg }}
-                    </div>
+          {% when 'image' %}
+            {% if next_icon != blank %}
+              {{ next_icon | image_url: width: 100 | image_tag: class: 'nav-image', loading: 'lazy' }}
+            {% endif %}
 
-                {% endcase %}
-
-              </div>
-
-              <!-- NEXT -->
-              <div class="swiper-button-next slider-next-{{ block.id }}" aria-label="Next slide">
-
-                {% case icon_type %}
-
-                  {% when 'theme_arrow' %}
-                     <svg class="nav-icon" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M9 18L15 12L9 6"/>
-                      </svg>
-
-                  {% when 'image' %}
-                    {% if next_icon != blank %}
-                      {{ next_icon | image_url: width: 100 | image_tag: class: 'nav-image', loading: 'lazy'}}
-                    {% endif %}
-
-                  {% when 'svg_code' %}
-                    <div class="nav-svg">
-                      {{ block.settings.next_svg }}
-                    </div>
-
-                {% endcase %}
-
-              </div>
+          {% when 'svg_code' %}
+            <div class="nav-svg">
+              {{ block.settings.next_svg }}
+            </div>
+        {% endcase %}
+      </div>
 
     </div>
   {% endif %}
 {% endcapture %}
 
+
 {% capture mobile_navigation_markup %}
-  {{ slider_navigation_markup
-    | replace: 'slider-navigation-desktop', 'slider-navigation-mobile'
-  }}
+  {% if enable_slider and show_navigation_mobile %}
+    {{ slider_navigation_markup
+      | replace: 'slider-navigation-desktop', 'slider-navigation-mobile'
+    }}
+  {% endif %}
 {% endcapture %}
 
 {% assign nav_position_mobile = block.settings.nav_position_mobile %}
