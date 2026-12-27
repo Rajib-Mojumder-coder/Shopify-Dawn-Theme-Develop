@@ -910,7 +910,7 @@
 ========================================== */
 
 .custom-slider-{{ block.id }} .slider-navigation-desktop {
-  display: flex;
+  display: flex !important;
 }
 
 .custom-slider-{{ block.id }} .slider-navigation-mobile {
@@ -1590,6 +1590,9 @@
 
 .custom-slider-centermode{{ block.id }} .slider-navigation-mobile{
   display: none !important;
+}
+.custom-slider-centermode{{ block.id }} .slider-navigation-desktop{
+  display: flex !important;
 }
 
 }
