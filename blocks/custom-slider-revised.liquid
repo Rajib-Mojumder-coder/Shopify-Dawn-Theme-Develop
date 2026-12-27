@@ -1251,8 +1251,16 @@
 /* =======   Nav Responsive Visibility ================== */
 
 @media screen and (min-width: 750px) {
+ .custom-slider-{{ block.id }} .slider-navigation-desktop {
+    display: flex !important;
+  }
+
+  .custom-slider-{{ block.id }} .slider-navigation-mobile {
+    display: none !important;
+  }
+
   .custom-slider-{{ block.id }} .nav-hide-desktop {
-    display: none;
+    display: none !important;
   }
 }
 
