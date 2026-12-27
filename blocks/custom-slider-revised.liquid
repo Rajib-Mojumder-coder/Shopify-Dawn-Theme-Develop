@@ -899,16 +899,26 @@
 }
 
 /* =============   NAVIGATION BASE ================ */
-/* ==========================================
-   DESKTOP / MOBILE NAVIGATION VISIBILITY
-========================================== */
-
+/* Desktop navigation */
 .custom-slider-{{ block.id }} .slider-navigation-desktop {
   display: flex !important;
 }
 
 .custom-slider-{{ block.id }} .slider-navigation-mobile {
   display: none !important;
+}
+
+/* Mobile navigation */
+@media screen and (max-width: 749px) {
+
+  .custom-slider-{{ block.id }} .slider-navigation-desktop {
+    display: none !important;
+  }
+
+  .custom-slider-{{ block.id }} .slider-navigation-mobile {
+    display: flex !important;
+  }
+
 }
 
 
@@ -1243,7 +1253,7 @@
 
 
 /* =======   Nav Responsive Visibility ================== */
-
+/* 
 @media screen and (min-width: 750px) {
  .custom-slider-{{ block.id }} .slider-navigation-desktop {
     display: flex !important;
@@ -1256,11 +1266,11 @@
   .custom-slider-{{ block.id }} .nav-hide-desktop {
     display: none !important;
   }
-}
+} */
 
 
 @media screen and (max-width: 749px) {
-
+/* 
   .custom-slider-{{ block.id }} .slider-navigation-desktop {
     display: none !important;
   }
@@ -1271,7 +1281,7 @@
 
   .custom-slider-{{ block.id }} .nav-hide-mobile {
     display: none !important;
-  }
+  } */
 
   .custom-slider-{{ block.id }} .custom-slider__heading-row {
     gap: 12px;
