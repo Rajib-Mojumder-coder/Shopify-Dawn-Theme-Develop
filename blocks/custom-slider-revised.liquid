@@ -126,6 +126,25 @@
   {% assign is_bottom_navigation = true %}
 {% endif %}
 
+{% assign is_center_navigation = false %}
+
+{% if nav_position == 'center-inner'
+  or nav_position == 'center-outer'
+%}
+  {% assign is_center_navigation = true %}
+{% endif %}
+
+
+{% assign is_mobile_center_navigation = false %}
+
+{% if nav_position_mobile == 'center-inner'
+  or nav_position_mobile == 'center-outer'
+%}
+  {% assign is_mobile_center_navigation = true %}
+{% endif %}
+
+{% comment %}  DESKTOP NAVIGATION {% endcomment %}
+
 {% capture slider_navigation_markup %}
   {% if enable_slider and show_navigation %}
     <div class="slider-navigation slider-navigation-{{ block.id }} slider-navigation-desktop">
@@ -177,13 +196,66 @@
 {% endcapture %}
 
 
+{% comment %}  MOBILE NAVIGATION {% endcomment %}
+
 {% capture mobile_navigation_markup %}
+  {% if enable_slider and show_navigation_mobile %}
+    <div class="slider-navigation slider-navigation-{{ block.id }} slider-navigation-mobile">
+
+      <!-- PREVIOUS -->
+      <div class="swiper-button-prev slider-prev-{{ block.id }}" aria-label="Previous slide">
+        {% case icon_type %}
+          {% when 'theme_arrow' %}
+            <svg class="nav-icon" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor">
+              <path d="M15 18L9 12L15 6"/>
+            </svg>
+
+          {% when 'image' %}
+            {% if prev_icon != blank %}
+              {{ prev_icon | image_url: width: 100 | image_tag: class: 'nav-image', loading: 'lazy' }}
+            {% endif %}
+
+          {% when 'svg_code' %}
+            <div class="nav-svg">
+              {{ block.settings.prev_svg }}
+            </div>
+        {% endcase %}
+      </div>
+
+      <!-- NEXT -->
+      <div class="swiper-button-next slider-next-{{ block.id }}" aria-label="Next slide">
+        {% case icon_type %}
+          {% when 'theme_arrow' %}
+            <svg class="nav-icon" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor">
+              <path d="M9 18L15 12L9 6"/>
+            </svg>
+
+          {% when 'image' %}
+            {% if next_icon != blank %}
+              {{ next_icon | image_url: width: 100 | image_tag: class: 'nav-image', loading: 'lazy' }}
+            {% endif %}
+
+          {% when 'svg_code' %}
+            <div class="nav-svg">
+              {{ block.settings.next_svg }}
+            </div>
+        {% endcase %}
+      </div>
+
+    </div>
+  {% endif %}
+{% endcapture %}
+
+{% comment %} {% capture mobile_navigation_markup %}
   {% if enable_slider and show_navigation_mobile %}
     {{ slider_navigation_markup
       | replace: 'slider-navigation-desktop', 'slider-navigation-mobile'
     }}
   {% endif %}
-{% endcapture %}
+{% endcapture %} {% endcomment %}
+
 
 {% assign nav_position_mobile = block.settings.nav_position_mobile %}
 
@@ -252,10 +324,7 @@
 
         {% if block.settings.navigation_logo_on == true %}
             {% if block.settings.navigation_logo != blank %}
-              <div
-                class="custom-slider__navigation-logo"
-                style="--navigation-logo-width: {{ block.settings.navigation_logo_width }}px;"
-              >
+              <div class="custom-slider__navigation-logo" style="--navigation-logo-width: {{ block.settings.navigation_logo_width }}px;">
                 {{
                   block.settings.navigation_logo
                   | image_url: width: 800
@@ -1252,36 +1321,7 @@
 /* ========== End Navigation POSITIONS =============== */
 
 
-/* =======   Nav Responsive Visibility ================== */
-/* 
-@media screen and (min-width: 750px) {
- .custom-slider-{{ block.id }} .slider-navigation-desktop {
-    display: flex !important;
-  }
-
-  .custom-slider-{{ block.id }} .slider-navigation-mobile {
-    display: none !important;
-  }
-
-  .custom-slider-{{ block.id }} .nav-hide-desktop {
-    display: none !important;
-  }
-} */
-
-
 @media screen and (max-width: 749px) {
-/* 
-  .custom-slider-{{ block.id }} .slider-navigation-desktop {
-    display: none !important;
-  }
-
-  .custom-slider-{{ block.id }} .slider-navigation-mobile {
-    display: flex !important;
-  }
-
-  .custom-slider-{{ block.id }} .nav-hide-mobile {
-    display: none !important;
-  } */
 
   .custom-slider-{{ block.id }} .custom-slider__heading-row {
     gap: 12px;
@@ -1301,24 +1341,7 @@
   .custom-slider__navigation-logo {
     max-width: min(var(--navigation-logo-width, 400px), 375px);
   }
-   /* #shopify-block-{{ block.id }} {
-    width: 100%;
-    max-width: 100vw;
-    min-width: 0;
-  } */
-
-  /* .custom-slider-{{ block.id }} {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-     padding:
-        var(--block-padding-top-mobile, 0px)
-        var(--block-padding-right-mobile, 0px)
-        var(--block-padding-bottom-mobile, 0px)
-        var(--block-padding-left-mobile, 0px);
-    }
-   */
+   
 
   .custom-slider-{{ block.id }} .swiper {
     width: 100%;
