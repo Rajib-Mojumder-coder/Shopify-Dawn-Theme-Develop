@@ -366,11 +366,26 @@
 
     </div>
 
+      <!-- DESKTOP BOTTOM NAVIGATION -->
       {% if enable_slider and show_navigation and is_bottom_navigation %}
         {{ slider_navigation_markup }}
       {% endif %}
 
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
       {% if enable_slider and show_navigation_mobile and is_mobile_bottom_navigation %}
+        {{ mobile_navigation_markup }}
+      {% endif %}
+
+
+      <!-- DESKTOP CENTER NAVIGATION -->
+      {% if enable_slider and show_navigation and is_center_navigation %}
+        {{ slider_navigation_markup }}
+      {% endif %}
+
+
+      <!-- MOBILE CENTER NAVIGATION -->
+      {% if enable_slider and show_navigation_mobile and is_mobile_center_navigation %}
         {{ mobile_navigation_markup }}
       {% endif %}
 
