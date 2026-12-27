@@ -1259,8 +1259,16 @@
 
 @media screen and (max-width: 749px) {
 
-.custom-slider-{{ block.id }} .nav-hide-mobile {
-    display: none;
+  .custom-slider-{{ block.id }} .slider-navigation-desktop {
+    display: none !important;
+  }
+
+  .custom-slider-{{ block.id }} .slider-navigation-mobile {
+    display: flex !important;
+  }
+
+  .custom-slider-{{ block.id }} .nav-hide-mobile {
+    display: none !important;
   }
 
   .custom-slider-{{ block.id }} .custom-slider__heading-row {
@@ -1351,15 +1359,6 @@
     padding-left: 0;
     padding-right: 0;
   }
-/* 
-  .custom-slider-{{ block.id }} .slider-navigation-desktop {
-    display: none !important;
-  }
-
-  .custom-slider-{{ block.id }} .slider-navigation-mobile {
-    display: flex !important;
-  } */
-
 
   /* ==========================================
      MOBILE TOP LEFT
